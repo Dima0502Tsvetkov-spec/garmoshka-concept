@@ -16,6 +16,19 @@
   <link rel="preload" href="fonts/golostext-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/oranienbaum-cyr-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .nav-toggle { display: none !important; }
+      .halls__tabs { display: none; }
+      .hall-panel[hidden] { display: block !important; }
+      .hall-panel + .hall-panel { margin-top: 32px; }
+      .booking-form { display: none !important; }
+      @media (max-width: 1120px) {
+        .header__inner { flex-wrap: wrap; row-gap: 4px; padding-block: 8px; }
+        .nav { display: flex; flex-wrap: wrap; order: 5; flex-basis: 100%; margin-left: 0; gap: 6px 18px; }
+      }
+    </style>
+  </noscript>
 
   <script type="application/ld+json">
   {
@@ -288,9 +301,18 @@
           <p class="section-note">Фрагмент меню. Полная карта и винная карта — у администратора. Цены — по официальному меню на декабрь 2026.</p>
         </header>
 
+        <nav class="menu__chips" aria-label="Категории меню">
+          <a href="#menu-cold">Холодные закуски</a>
+          <a href="#menu-soups">Супы</a>
+          <a href="#menu-meat">Мясо и дичь</a>
+          <a href="#menu-fish">Рыба</a>
+          <a href="#menu-sweet">Сладости</a>
+          <a href="#menu-drinks">Напитки</a>
+        </nav>
+
         <div class="menu__grid">
-          <section class="menu-group" aria-labelledby="menu-cold">
-            <h3 id="menu-cold"><span>01</span> Холодные закуски</h3>
+          <section class="menu-group" id="menu-cold" aria-labelledby="menu-cold-title">
+            <h3 id="menu-cold-title"><span>01</span> Холодные закуски</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Эклеры с крабом, томатами и кремом маскарпоне</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">975 ₽</span></div><p class="dish__portion">110 г</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Холодец русский</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">675 ₽</span></div><p class="dish__portion">250/40 г</p></li>
@@ -301,8 +323,8 @@
             </ul>
           </section>
 
-          <section class="menu-group" aria-labelledby="menu-soups">
-            <h3 id="menu-soups"><span>02</span> Супы наваристые</h3>
+          <section class="menu-group" id="menu-soups" aria-labelledby="menu-soups-title">
+            <h3 id="menu-soups-title"><span>02</span> Супы наваристые</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Борщ… просто борщ</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">675 ₽</span></div><p class="dish__portion">350/50 г</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Щи суточные с белыми грибами</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">745 ₽</span></div><p class="dish__portion">350 г</p></li>
@@ -313,8 +335,8 @@
             </ul>
           </section>
 
-          <section class="menu-group" aria-labelledby="menu-meat">
-            <h3 id="menu-meat"><span>03</span> Мясо и дичь</h3>
+          <section class="menu-group" id="menu-meat" aria-labelledby="menu-meat-title">
+            <h3 id="menu-meat-title"><span>03</span> Мясо и дичь</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Свиной бок, томлённый в квасе с чабрецом</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">945 ₽</span></div><p class="dish__portion">150/100 г</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Пельмени таёжные (лось, кабан, говядина)</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">735 ₽</span></div><p class="dish__portion">150/50 г</p></li>
@@ -327,8 +349,8 @@
             </ul>
           </section>
 
-          <section class="menu-group" aria-labelledby="menu-fish">
-            <h3 id="menu-fish"><span>04</span> Рыба</h3>
+          <section class="menu-group" id="menu-fish" aria-labelledby="menu-fish-title">
+            <h3 id="menu-fish-title"><span>04</span> Рыба</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Стерлядь благородная в шампанском</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">1 990 ₽</span></div><p class="dish__portion">120/80 г</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Лосось с обжаренным салатом и кремом из брокколи</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">1 645 ₽</span></div><p class="dish__portion">130/40 г</p></li>
@@ -337,8 +359,8 @@
             </ul>
           </section>
 
-          <section class="menu-group" aria-labelledby="menu-sweet">
-            <h3 id="menu-sweet"><span>05</span> Сладости</h3>
+          <section class="menu-group" id="menu-sweet" aria-labelledby="menu-sweet-title">
+            <h3 id="menu-sweet-title"><span>05</span> Сладости</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Медовик</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">545 ₽</span></div><p class="dish__portion">140/40 г</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Крем-брюле</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">630 ₽</span></div><p class="dish__portion">150 г</p></li>
@@ -348,8 +370,8 @@
             </ul>
           </section>
 
-          <section class="menu-group" aria-labelledby="menu-drinks">
-            <h3 id="menu-drinks"><span>06</span> Напитки</h3>
+          <section class="menu-group" id="menu-drinks" aria-labelledby="menu-drinks-title">
+            <h3 id="menu-drinks-title"><span>06</span> Напитки</h3>
             <ul class="dishes">
               <li class="dish"><div class="dish__row"><span class="dish__name">Чай из самовара 1870 года</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">1 450 ₽</span></div><p class="dish__portion">2 л</p></li>
               <li class="dish"><div class="dish__row"><span class="dish__name">Иван-чай от купца Павла Бусыгина</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">485 ₽</span></div><p class="dish__portion">0,4 л</p></li>
@@ -361,9 +383,14 @@
         </div>
 
         <figure class="menu__banner">
-          <img src="images/dish-beef.webp" width="1310" height="415" alt="Блюдо из меню ресторана «Гармошка»" loading="lazy">
-          <figcaption>Из меню «Гармошки»</figcaption>
+          <img src="images/dish-beef.webp" width="1310" height="415" alt="Ломтики мяса с свёкольным соусом и кедровыми орешками на белой тарелке" loading="lazy">
+          <figcaption>Мясо со свёклой и кедровыми орешками</figcaption>
         </figure>
+
+        <div class="menu__cta">
+          <p>Понравилось меню?</p>
+          <a class="btn btn--primary" href="#booking">Забронировать стол</a>
+        </div>
       </div>
     </section>
 
@@ -381,19 +408,22 @@
         <div class="events__grid">
           <article class="event-card">
             <figure><img src="images/gostinaya.webp" width="640" height="426" alt="Гостиная с фортепиано 1908 года и накрытыми столами" loading="lazy"></figure>
+            <p class="event-card__meta"><span class="event-card__tag">По вечерам</span></p>
             <h3>Живая музыка</h3>
             <p>По вечерам в Гостиной — фортепиано 1908 года, русские романсы и вокал артистов воронежских театров. Тот самый случай, когда ужин идёт под аккомпанемент.</p>
           </article>
 
           <article class="event-card">
             <figure><img src="images/green-hall.webp" width="640" height="457" alt="Екатерининский зал с зелёными стенами и накрытыми столами" loading="lazy"></figure>
-            <span class="event-card__date">19 декабря</span>
+            <p class="event-card__meta"><span class="event-card__tag" data-event-date="2026-12-19">19 декабря 2026</span></p>
             <h3>Ужины с историей</h3>
-            <p>Императорские званые ужины и иммерсивные вечера. Новогодний ужин-детектив с купцом Калашниковым — меню, живая музыка и загадка на весь вечер.</p>
+            <p>Императорские званые ужины и иммерсивные вечера. <span class="event-card__special">Ближайший — новогодний ужин-детектив с купцом Калашниковым 19 декабря 2026 года: меню, живая музыка и загадка на весь вечер.</span></p>
+            <a class="event-card__link" href="#booking" data-event-booking="Вечер-детектив, 19 декабря 2026">Забронировать вечер →</a>
           </article>
 
           <article class="event-card">
             <figure><img src="images/buffet.webp" width="1310" height="868" alt="Фуршетная линия от кейтеринговой службы «Буфетъ на выезде»" loading="lazy"></figure>
+            <p class="event-card__meta"><span class="event-card__tag">Выезд по Воронежу</span></p>
             <h3>Буфетъ на выезде</h3>
             <p>Кейтеринговая служба ресторана: фуршеты, кофе-брейки и выездные банкеты — от трёх гостей до нескольких тысяч. В октябре 2026-го команда обслужила юбилей на 250 гостей.</p>
           </article>
@@ -436,42 +466,50 @@
         </header>
 
         <div class="gallery__grid" id="galleryGrid">
-          <button class="gallery-item" type="button" data-photo="images/imperatorsky.webp" data-caption="Императорский зал: красные диваны, портреты императоров и библиотека" aria-label="Открыть фото: Императорский зал">
-            <img src="images/imperatorsky.webp" width="1310" height="415" alt="Императорский зал с красными диванами и портретами императоров" loading="lazy">
-            <span class="gallery-item__cap">Императорский зал</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/library.webp" data-caption="Купеческая библиотека: более 400 томов" aria-label="Открыть фото: Купеческая библиотека">
-            <img src="images/library.webp" width="640" height="426" alt="Купеческая библиотека с книжными шкафами и зелёными креслами" loading="lazy">
-            <span class="gallery-item__cap">Купеческая библиотека</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/kaminny.webp" data-caption="Каминный зал: изразцовый камин костромской росписи" aria-label="Открыть фото: Каминный зал">
-            <img src="images/kaminny.webp" width="1310" height="415" alt="Каминный зал с изразцовым камином и растениями" loading="lazy">
-            <span class="gallery-item__cap">Каминный зал</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/gostinaya.webp" data-caption="Гостиная: фортепиано 1908 года" aria-label="Открыть фото: Гостиная с фортепиано">
-            <img src="images/gostinaya.webp" width="640" height="426" alt="Гостиная с чёрным фортепиано, накрытыми столами и живыми растениями" loading="lazy">
-            <span class="gallery-item__cap">Гостиная. Фортепиано 1908 года</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/ekaterininsky.webp" data-caption="Екатерининский зал: шёлк ручной росписи De Gournay" aria-label="Открыть фото: Екатерининский зал">
-            <img src="images/ekaterininsky.webp" width="1310" height="415" alt="Екатерининский зал с зелёными стенами и панорамными окнами" loading="lazy">
-            <span class="gallery-item__cap">Екатерининский зал</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/facade.webp" data-caption="Вход с Карла Маркса, 94" aria-label="Открыть фото: фасад ресторана">
-            <img src="images/facade.webp" width="640" height="640" alt="Фасад ресторана «Гармошка» с историческим козырьком" loading="lazy">
-            <span class="gallery-item__cap">Вход с Карла Маркса, 94</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/dish-crayfish.webp" data-caption="Из меню ресторана" aria-label="Открыть фото: блюдо из меню">
-            <img src="images/dish-crayfish.webp" width="1310" height="415" alt="Блюдо из меню ресторана «Гармошка»" loading="lazy">
-            <span class="gallery-item__cap">Из меню ресторана</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/buffet.webp" data-caption="Фуршет от «Буфета на выезде»" aria-label="Открыть фото: фуршет">
-            <img src="images/buffet.webp" width="1310" height="868" alt="Фуршетная линия с закусками и цветами" loading="lazy">
-            <span class="gallery-item__cap">Фуршет</span>
-          </button>
-          <button class="gallery-item" type="button" data-photo="images/evening.webp" data-caption="Сервировка стола в Гостиной" aria-label="Открыть фото: сервировка стола">
-            <img src="images/evening.webp" width="1310" height="415" alt="Сервировка стола с цветами и бокалами" loading="lazy">
+          <a class="gallery-item" href="images/reading.webp" data-photo="images/reading.webp" data-caption="Утро в Императорском зале" aria-label="Открыть фото: гость с газетой в Императорском зале">
+            <img src="images/reading.webp" width="1310" height="415" alt="Гость с газетой за столиком в Императорском зале с красными диванами и красными абажурами" loading="lazy">
+            <span class="gallery-item__cap">Утро в Императорском зале</span>
+          </a>
+          <a class="gallery-item" href="images/piano.webp" data-photo="images/piano.webp" data-caption="Фортепиано 1908 года" aria-label="Открыть фото: фортепиано 1908 года">
+            <img src="images/piano.webp" width="1310" height="415" alt="Чёрное фортепиано у стеклянных дверей с высокими растениями по сторонам" loading="lazy">
+            <span class="gallery-item__cap">Фортепиано 1908 года</span>
+          </a>
+          <a class="gallery-item" href="images/canary.webp" data-photo="images/canary.webp" data-caption="Кенар Прохор" aria-label="Открыть фото: кенар Прохор">
+            <img src="images/canary.webp" width="1310" height="415" alt="Светло-жёлтый кенар сидит на жёрдочке в клетке" loading="lazy">
+            <span class="gallery-item__cap">Кенар Прохор</span>
+          </a>
+          <a class="gallery-item" href="images/gramophone.webp" data-photo="images/gramophone.webp" data-caption="Граммофон в гостиной" aria-label="Открыть фото: граммофон">
+            <img src="images/gramophone.webp" width="1310" height="415" alt="Латунный граммофон с большой трубой на фоне штор и зелени" loading="lazy">
+            <span class="gallery-item__cap">Граммофон в гостиной</span>
+          </a>
+          <a class="gallery-item" href="images/tinctures.webp" data-photo="images/tinctures.webp" data-caption="Настойки у камина" aria-label="Открыть фото: настойки у камина">
+            <img src="images/tinctures.webp" width="640" height="370" alt="Шесть бокалов с настойками разных оттенков на столе перед изразцовым камином" loading="lazy">
+            <span class="gallery-item__cap">Настойки у камина</span>
+          </a>
+          <a class="gallery-item" href="images/evening.webp" data-photo="images/evening.webp" data-caption="Сервировка стола в Гостиной" aria-label="Открыть фото: сервировка стола">
+            <img src="images/evening.webp" width="1310" height="415" alt="Сервировка стола с белыми розами и бокалами" loading="lazy">
             <span class="gallery-item__cap">Сервировка в Гостиной</span>
-          </button>
+          </a>
+          <a class="gallery-item" href="images/dish-crayfish.webp" data-photo="images/dish-crayfish.webp" data-caption="Салат с раками" aria-label="Открыть фото: салат с раками">
+            <img src="images/dish-crayfish.webp" width="1310" height="415" alt="Салат с раковыми шейками, перепелиными яйцами и укропом на белой тарелке" loading="lazy">
+            <span class="gallery-item__cap">Салат с раками</span>
+          </a>
+          <a class="gallery-item" href="images/dish-basket.webp" data-photo="images/dish-basket.webp" data-caption="Закуска в вафельной корзинке" aria-label="Открыть фото: закуска в вафельной корзинке">
+            <img src="images/dish-basket.webp" width="1310" height="415" alt="Овощная закуска с зеленью и кусочками рыбы в вафельной корзинке на белой тарелке" loading="lazy">
+            <span class="gallery-item__cap">Закуска в вафельной корзинке</span>
+          </a>
+          <a class="gallery-item" href="images/dish-herring.webp" data-photo="images/dish-herring.webp" data-caption="Селёдка с зелёным луком" aria-label="Открыть фото: закуска с селёдкой">
+            <img src="images/dish-herring.webp" width="1310" height="415" alt="Кусочек селёдки с овощами и зелёным луком на белой тарелке рядом с бокалом" loading="lazy">
+            <span class="gallery-item__cap">Селёдка с зелёным луком</span>
+          </a>
+          <a class="gallery-item" href="images/dish-fish.webp" data-photo="images/dish-fish.webp" data-caption="Рыбная закуска с овощами" aria-label="Открыть фото: рыбная закуска с овощами">
+            <img src="images/dish-fish.webp" width="640" height="369" alt="Рулет из копчёной рыбы с морковью, кабачком и красным перцем на белой тарелке" loading="lazy">
+            <span class="gallery-item__cap">Рыбная закуска с овощами</span>
+          </a>
+          <a class="gallery-item" href="images/dish-dessert.webp" data-photo="images/dish-dessert.webp" data-caption="Десерт с вишней и кремом" aria-label="Открыть фото: десерт с вишней и кремом">
+            <img src="images/dish-dessert.webp" width="640" height="376" alt="Тарталетка со сливочным кремом и вишней на чёрной тарелке" loading="lazy">
+            <span class="gallery-item__cap">Десерт с вишней и кремом</span>
+          </a>
         </div>
       </div>
     </section>
@@ -513,6 +551,11 @@
         </header>
 
         <div class="booking__grid">
+          <noscript>
+            <div class="nojs-note">
+              <p>Форма брони работает с включённым JavaScript. Позвоните нам: <a href="tel:+74732525759">+7 (473) 252-57-59</a> или напишите на <a href="mailto:info@cafe-garmoshka.ru">info@cafe-garmoshka.ru</a>.</p>
+            </div>
+          </noscript>
           <form class="booking-form" id="bookingForm" action="mailto:info@cafe-garmoshka.ru" method="post" enctype="text/plain" novalidate>
             <div class="form-row form-row--2">
               <div class="field">
@@ -652,7 +695,7 @@
     <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото" data-lightbox-prev>←</button>
     <figure class="lightbox__figure">
       <img id="lightboxImg" alt="">
-      <figcaption class="lightbox__caption">
+      <figcaption class="lightbox__caption" role="status" aria-live="polite" aria-atomic="true">
         <span id="lightboxCaption"></span>
         <span id="lightboxCounter"></span>
       </figcaption>

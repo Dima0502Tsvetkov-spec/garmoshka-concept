@@ -941,6 +941,38 @@ ul, ol {
 
 /* -------------------------------------------------------------- меню --- */
 
+.menu__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.menu__chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  transition:
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.menu__chips a:hover,
+.menu__chips a:focus-visible {
+  border-color: var(--wine);
+  color: var(--wine);
+  background: rgba(106, 40, 48, 0.05);
+}
+
 .menu__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1036,6 +1068,22 @@ ul, ol {
   text-transform: uppercase;
 }
 
+.menu__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.menu__cta p {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
 /* ------------------------------------------------------------ вечера --- */
 
 .events {
@@ -1096,15 +1144,24 @@ ul, ol {
   transform: scale(1.03);
 }
 
-.event-card__date {
-  align-self: flex-start;
+.event-card__meta {
+  display: flex;
+  align-items: center;
+  min-height: 27px;
   margin-bottom: 10px;
-  padding: 4px 10px;
+}
+
+.event-card__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 10px;
   border: 1px solid rgba(244, 238, 224, 0.34);
   border-radius: 999px;
   color: var(--brass-light);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -1121,6 +1178,23 @@ ul, ol {
   color: rgba(244, 238, 224, 0.72);
   font-size: 0.88rem;
   line-height: 1.65;
+}
+
+.event-card__link {
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--brass-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s var(--ease);
+}
+
+.event-card__link:hover {
+  color: var(--paper);
 }
 
 /* ---------------------------------------------------------- банкеты --- */
@@ -1320,6 +1394,21 @@ ul, ol {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.nojs-note {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.nojs-note a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .form-row {
@@ -1796,7 +1885,28 @@ ul, ol {
   }
 
   .events__grid {
-    gap: 22px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .event-card figure {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+
+  .event-card__meta,
+  .event-card h3,
+  .event-card p,
+  .event-card__link {
+    grid-column: 2;
   }
 }
 
@@ -1831,6 +1941,28 @@ ul, ol {
 @media (max-width: 640px) {
   html {
     scroll-padding-top: 76px;
+  }
+
+  .menu__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 0 var(--pad) 6px;
+    scrollbar-width: thin;
+  }
+
+  .menu__chips a {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .menu__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu__cta .btn {
+    width: 100%;
   }
 
   .topbar {
@@ -1927,6 +2059,15 @@ ul, ol {
 
   .hall-panel__media img {
     aspect-ratio: 16 / 9;
+  }
+
+  .event-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-card figure {
+    margin: 0 0 16px;
   }
 
   .form-row--2,

@@ -4,6 +4,15 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  var pageRegions = [".topbar", ".site-header", "#main", ".site-footer", ".skip-link"];
+
+  function setPageInert(state) {
+    pageRegions.forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.toggleAttribute("inert", !!state);
+    });
+  }
+
   /* ------------------------------------------------------------- шапка --- */
 
   var header = $(".site-header");
@@ -47,6 +56,7 @@
     mobileNav.hidden = !open;
     document.body.classList.toggle("is-locked", open);
     if (navToggle) navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    setPageInert(open);
     if (open) {
       if (navClose) navClose.focus();
     } else if (navToggle) {
@@ -64,6 +74,37 @@
       link.addEventListener("click", function () { setNav(false); });
     });
   }
+
+  /* -------------------------------------------------------- вечера --- */
+
+  $$("[data-event-date]").forEach(function (tag) {
+    var card = tag.closest(".event-card");
+    if (!card) return;
+    var parts = tag.getAttribute("data-event-date").split("-");
+    var eventEnd = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59);
+    if (new Date() > eventEnd) {
+      tag.textContent = "Афиша вечеров";
+      var special = $(".event-card__special", card);
+      if (special) special.hidden = true;
+      var link = $(".event-card__link", card);
+      if (link) link.hidden = true;
+    }
+  });
+
+  $$("[data-event-booking]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var occasion = $("#b-occasion");
+      var comment = $("#b-comment");
+      var value = link.getAttribute("data-event-booking");
+      if (occasion) {
+        var other = $$("option", occasion).filter(function (option) {
+          return option.textContent.trim() === "Другое";
+        })[0];
+        if (other) occasion.value = other.value;
+      }
+      if (comment && !comment.value.trim()) comment.value = "Хочу забронировать: " + value;
+    });
+  });
 
   /* ------------------------------------------------------------- залы --- */
 
@@ -119,8 +160,9 @@
   function lbOpen(index, trigger) {
     if (!lb) return;
     lbLastFocused = trigger || document.activeElement;
-    lbShow(index);
     lb.hidden = false;
+    lbShow(index);
+    setPageInert(true);
     document.body.classList.add("is-locked");
     window.requestAnimationFrame(function () {
       var close = $(".lightbox__close", lb);
@@ -131,12 +173,17 @@
   function lbClose() {
     if (!lb || lb.hidden) return;
     lb.hidden = true;
+    setPageInert(false);
     document.body.classList.remove("is-locked");
     if (lbLastFocused && typeof lbLastFocused.focus === "function") lbLastFocused.focus();
   }
 
   galleryItems.forEach(function (item, i) {
-    item.addEventListener("click", function () { lbOpen(i, item); });
+    item.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      lbOpen(i, item);
+    });
   });
 
   if (lb) {
